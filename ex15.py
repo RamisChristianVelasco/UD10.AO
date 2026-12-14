@@ -1,9 +1,10 @@
-def gran(num1, num2):
-    if num1 > num2:
-        return num1
-    return num2
+def major(x,y):
+    if x > y:
+        return x
+    else:
+        return y
+# Programa principal
+a = int(input("Introdueix el primer número: "))
+b = int(input("Introdueix el segon número: "))
+print(" El major {} i {} és {}".format(a,b,major(a,b)))
 
-
-print(gran(5, 8))
-print(gran(20, 10))
-print(gran(7, 7))
