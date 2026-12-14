@@ -1,6 +1,122 @@
-numero = int(input("Introdueix un número enter: "))
+def menu_principal():
+    opcio = 0
+    while opcio < 1 or opcio > 3:
+        opcio = int(input(""" Elegeixi una opció:
+1. Calculadora decimal
+2. Calculadora real(floats)
+3. Sortir \n"""))
+        if opcio > 0 and opcio < 4:
+            return opcio
+        else:
+            print("L'opcio seleccionada no és correcte, torni-ho a provar!!\n")
 
-print("Binari:", bin(numero))
-print("Octal:", oct(numero))
-print("Decimal:", numero)
-print("Hexadecimal:", hex(numero))
+
+def menu_calculadora():
+    opcio = 0
+    while opcio < 1 or opcio > 5:
+        opcio = int(input("""Elegeixi una opció:
+1. Suma
+2. Resta
+3. Multiplicació
+4. Divisió
+5. Sortir
+"""))
+        if opcio > 0 and opcio < 6:
+            return opcio
+        else:
+            print("L'opcio seleccionada no és correcte, torni-ho a provar!!\n")
+
+
+def calculadora(opcio, conjunt):
+    if conjunt == 1:
+        a = int(input("Introdueixi el primer número: "))
+        b = int(input("Introdueixi el segon número: "))
+    else:
+        a = float(input("Introdueixi el primer número: "))
+        b = float(input("Introdueixi el segon número: "))
+
+    match(opcio):
+        case 1:
+            # Suma
+            print("Estic fent la suma! \n")
+            c = a + b
+            print("El resultat de sumar {} + {} és {}".format(a, b, c))
+
+        case 2:
+            # Resta
+            print("Estic fent la resta! \n")
+            c = a - b
+            print("El resultat de restar {} - {} és {}".format(a, b, c))
+
+        case 3:
+            # Multiplicacio
+            print("Estic fent la multiplicació! \n")
+            c = a * b
+            print("El resultat de multiplicar {} * {} és {}".format(a, b, c))
+
+        case 4:
+            # Divisió
+            print("Estic fent la divisió! \n")
+            c = a // b
+            print("El resultat de dividir {} / {} és {}".format(a, b, c))
+
+        case _:
+            print("Gràcies, fins aviat! \n")
+
+def menu_canvis_de_base():
+    opcio = 0
+    while opcio < 1 or opcio > 5:
+        opcio = int(input("""Elegeixi una opció:
+                    1. Decimal a Binari
+                    2. Decimal a Octal
+                    3. Decimal a Hexadecimal
+                    4. Binari a Decimal
+                    5. Sortir
+                    """))
+        if opcio > 0 and opcio < 6:
+            return opcio
+        else:
+            print("L'opcio seleccionada no és correcte, torni-ho a provar!!\n")
+
+
+def canvis_de_base():
+    print("Calculadora de canvis de base: ")
+    op = menu_canvis_de_base()
+    match(op):
+        case 1:
+            #Binari a ...
+            x = int(input("Introdueixi el numero binari: "))
+            print("El numero binari {} en decimal és {}".format(x, int(x, 2)))
+        case 2:
+            #Octal a ...
+            x = int(input("Introdueixi el numero octal: "), 8)
+            print("El numero octal {} en decimal és {}".format(x, int(x, 8)))
+        case 3:
+            #Decimal a ...
+            x = int(input("Introdueixi el numero decimal: "))
+            print("El numero decimal {} en decimal és {}".format(x, int(x,10)))
+        case 4:
+            #Hexadecimal a ...
+            x = input("Introdueixi el numero hexadecimal: ")
+            print("El numero hexadecimal {} en decimal és {}".format(x, int(x, 16)))
+        case _:
+            print("Gràcies, fins aviat! \n")
+
+# Programa Principal
+op = 1
+while op != 0:
+    op = menu_principal()
+
+    if op == 1:
+        # Calculadora decimal
+        print("Estic passant per la calculadora decimal! \n")
+        calculadora(menu_calculadora(), 1)
+
+    elif op == 2:
+        # Calculadora real
+        print("Estic passant per la calculadora real! \n")
+        calculadora(menu_calculadora(), 2)
+
+    else:
+        print("Gràcies per utilitzar la meva calculadora, fins un altre dia! \n")
+        op = 0
