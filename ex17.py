@@ -1,7 +1,16 @@
-def longitud(element):
-    return len(element)
+def longitud(n):
+    return len(n)
 
+# Programa principal
+n = input("")
+print("La longitud és {}".format(longitud(n)))
 
-print(longitud([1, 2, 3, 4]))
-print(longitud("Hola"))
-print(longitud("Programació"))
+sortir = False
+l = list()
+while not sortir:
+    x = input("")
+    if x=='':
+        sortir = True
+    else:
+        l.append(x)
+print("La longitud de la llista és {}".format(longitud(l)))
