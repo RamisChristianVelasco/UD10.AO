@@ -1,7 +1,10 @@
-def es_vocal(caracter):
-    return caracter.lower() in "aeiou"
+def vocal(a):
+    if a in 'aeiouAEIOUàèíòúéó':
+        return True
+    else:
+        return False
 
+#Programa principal
 
-print(es_vocal("a"))
-print(es_vocal("e"))
-print(es_vocal("b"))
+a = input("")
+print(vocal(a))
