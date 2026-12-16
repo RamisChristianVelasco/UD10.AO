@@ -1,5 +1,9 @@
-def crear_repetits(numero, caracter):
-    return caracter * numero
+def crear_repetits(repeticions, caracter):
+    #Prec: Passar dos valor, número de repeticions i un caracter
+    #Post: Retorna el caràcter repetit el número de repeticions indicat
+    return caracter * repeticions
+#Programa principal
 
-
-print(crear_repetits(5, "a"))
+a = int(input("Introdueix un número: "))
+c = input("Introdueix un caràcter: ")
+print(crear_repetits(a, c))
